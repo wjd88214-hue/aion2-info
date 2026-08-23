@@ -1,1 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
 
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Character {
+  id          Int      @id @default(autoincrement())
+  name        String
+  serverId    String?
+  level       Int      @default(1)
+  className   String?
+  race        String?
+  combatPower Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([name])
+  @@index([serverId])
+  @@index([combatPower])
+}
